@@ -356,7 +356,7 @@ $('f').addEventListener('submit',e=>{
  $('f').style.display='none';$('ok').classList.add('on');$('ok').focus();
  if(!window.claude&&!ORDER_EMAIL.includes('YOUR')){
   $('cs').textContent='Sending your order…';
-  fetch('https://formsubmit.co/ajax/'+ORDER_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`New order ${id} (${op})`,_template:'table',_replyto:em,_captcha:'false','Order code':id,Date:day,Option:op,Size:$('np').value,'Shipping area':$('sa').value,Name:nm,Email:em,Phone:ph,Message:$('ms').value.trim()||'-'})})
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'23ef8805-bf13-4b72-b88c-050c96a9dfe7',subject:`New order ${id} (${op})`,from_name:'Museum of Us',replyto:em,'Order code':id,Date:day,Option:op,Size:$('np').value,'Shipping area':$('sa').value,Name:nm,Email:em,Phone:ph,Message:$('ms').value.trim()||'-'})})
   .then(r=>r.json()).then(j=>{if(String(j.success)!='true')throw 0;$('okh').textContent='Order '+id+' sent';$('cs').textContent='Your order reached us. We\'ll reply by email or text within 24 hours. Send your photos to our Facebook page with your order code.'})
   .catch(()=>{$('cs').textContent='We couldn\'t send it automatically. Please copy your order and send it to our Facebook page.'});
  }
